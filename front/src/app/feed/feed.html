@@ -1,0 +1,45 @@
+<div class="feed-container">
+  <div *ngFor="let item of feedItems" class="feed-item">
+
+    <!-- Autor del post -->
+    <div class="feed-author">
+      <img *ngIf="item.usuario?.fotoUrl; else defaultFoto" [src]="item.usuario.fotoUrl" alt="Foto autor" />
+      <ng-template #defaultFoto>
+        <img src="assets/default-user.png" alt="Foto autor" />
+      </ng-template>
+      <strong>{{ item.usuario?.username }}</strong>
+    </div>
+
+    <!-- Contenido -->
+    <div *ngIf="isVideo(item.url)">
+      <iframe [src]="getEmbedUrl(item.url) | safe" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <div *ngIf="!isVideo(item.url)">
+      <img [src]="item.url" alt="feed image" />
+    </div>
+
+    <p>{{ item.descripcion }}</p>
+
+    <!-- Botón para mostrar comentarios -->
+    <button (click)="toggleComments(item.id)">
+      {{ showComments[item.id] ? 'Ocultar comentarios' : 'Ver comentarios' }}
+    </button>
+
+    <!-- Comentarios -->
+    <div class="comments" *ngIf="showComments[item.id]">
+      <div *ngFor="let c of item.comments" class="comment-item">
+        <img *ngIf="c.usuario?.fotoUrl; else defaultFotoC" [src]="c.usuario.fotoUrl" alt="Foto usuario" class="comment-foto" />
+        <ng-template #defaultFotoC>
+          <img src="assets/default-user.png" alt="Foto usuario" class="comment-foto" />
+        </ng-template>
+        <div>
+          <strong>{{ c.usuario?.username || 'Anonimo' }}:</strong> {{ c.texto }}
+        </div>
+      </div>
+
+      <input [(ngModel)]="commentTexts[item.id]" placeholder="Escribe un comentario..." />
+      <button (click)="addComment(item.id)">Comentar</button>
+    </div>
+
+  </div>
+</div>

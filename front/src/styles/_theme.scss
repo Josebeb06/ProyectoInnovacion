@@ -1,0 +1,16 @@
+:root {
+  --color-navy: #1F3A68;
+  --color-orange: #FF6600;
+  --color-white: #ffffff;
+
+  --color-muted1: #f5f7fb;
+  --color-muted2: #e9eef8;
+  --color-text-dark: #0f2140;
+}
+
+$navy: var(--color-navy);
+$orange: var(--color-orange);
+$white: var(--color-white);
+$text-dark: var(--color-text-dark);
+$muted1: var(--color-muted1);
+$muted2: var(--color-muted2);

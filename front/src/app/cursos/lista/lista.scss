@@ -1,0 +1,596 @@
+// src/app/cursos/lista/lista.scss
+@use 'variables' as *;
+
+.lista-cursos-container {
+  min-height: 100vh;
+  padding: $spacing-xl $spacing-md;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: $font-primary;
+
+  // ==========================================
+  // PERFIL DEL CREADOR (HERO SECTION)
+  // ==========================================
+
+  .perfil-creador {
+    position: relative;
+    background: linear-gradient(135deg, $fondo-card 0%, darken($fondo-card, 5%) 100%);
+    border-radius: $border-radius-lg;
+    padding: $spacing-2xl;
+    margin-bottom: $spacing-2xl;
+    text-align: center;
+    box-shadow: $box-shadow-lg;
+    border: 2px solid rgba($azul-marino, 0.3);
+    overflow: hidden;
+    animation: fadeInDown 0.6s ease-out;
+
+    // Efecto decorativo de fondo
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba($naranja-vibrante, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: 0;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba($azul-marino, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(50px);
+      z-index: 0;
+    }
+
+    // Contenido por encima del fondo
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .foto-creador {
+      width: 120px;
+      height: 120px;
+      border-radius: $border-radius-full;
+      object-fit: cover;
+      border: 5px solid $naranja-vibrante;
+      box-shadow: 0 8px 30px rgba($naranja-vibrante, 0.4);
+      margin-bottom: $spacing-lg;
+      transition: transform $transition-base;
+
+      &:hover {
+        transform: scale(1.1) rotate(5deg);
+      }
+    }
+
+    h2 {
+      font-size: $font-size-3xl;
+      font-weight: $font-weight-bold;
+      color: $texto-primary;
+      margin-bottom: $spacing-sm;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, $blanco 0%, $naranja-vibrante 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .rol {
+      display: inline-block;
+      padding: $spacing-xs $spacing-lg;
+      background: linear-gradient(135deg, rgba($naranja-vibrante, 0.2) 0%, rgba($naranja-vibrante, 0.3) 100%);
+      color: $naranja-vibrante;
+      border: 2px solid rgba($naranja-vibrante, 0.5);
+      border-radius: $border-radius-full;
+      font-size: $font-size-base;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: $spacing-md;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: $spacing-xs $spacing-lg;
+      background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+      color: $fondo-oscuro;
+      border-radius: $border-radius-full;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 15px rgba(#FFD700, 0.5);
+      animation: shine 2s ease-in-out infinite;
+      margin-left: $spacing-sm;
+
+      &::before {
+        content: '⭐ ';
+      }
+    }
+  }
+
+  // ==========================================
+  // SECCIÓN DE CURSOS
+  // ==========================================
+
+  .cursos-section {
+    animation: fadeInUp 0.6s ease-out 0.2s backwards;
+
+    h3 {
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+      color: $texto-primary;
+      margin-bottom: $spacing-xl;
+      padding-bottom: $spacing-md;
+      border-bottom: 3px solid $naranja-vibrante;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 100px;
+        height: 3px;
+        background: $azul-marino;
+      }
+    }
+
+    // Grid de cursos
+    .cursos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: $spacing-xl;
+
+      // Card individual de curso
+      .curso-card {
+        background: $fondo-card;
+        border-radius: $border-radius-lg;
+        overflow: hidden;
+        border: 2px solid rgba($azul-marino, 0.3);
+        box-shadow: $box-shadow;
+        transition: all $transition-base;
+        display: flex;
+        flex-direction: column;
+        animation: scaleIn 0.5s ease-out;
+
+        &:hover {
+          transform: translateY(-8px);
+          box-shadow: $box-shadow-lg;
+          border-color: $naranja-vibrante;
+        }
+
+        // Imagen del curso
+        .curso-img {
+          width: 100%;
+          height: 200px;
+          object-fit: cover;
+          transition: transform $transition-base;
+          background: linear-gradient(135deg, $azul-marino 0%, $fondo-oscuro 100%);
+        }
+
+        &:hover .curso-img {
+          transform: scale(1.05);
+        }
+
+        // Contenido del card
+        h2 {
+          font-size: $font-size-xl;
+          font-weight: $font-weight-bold;
+          color: $texto-primary;
+          padding: $spacing-lg $spacing-lg $spacing-sm;
+          margin: 0;
+          line-height: 1.3;
+        }
+
+        p {
+          font-size: $font-size-base;
+          color: $texto-secondary;
+          padding: 0 $spacing-lg $spacing-lg;
+          line-height: 1.6;
+          flex: 1;
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        // Mensaje de contenido premium bloqueado
+        .premium-msg {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: $spacing-sm;
+          padding: $spacing-md $spacing-lg;
+          margin: $spacing-md $spacing-lg $spacing-lg;
+          background: rgba($color-warning, 0.1);
+          color: $color-warning;
+          border: 2px solid rgba($color-warning, 0.3);
+          border-radius: $border-radius;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-semibold;
+          text-align: center;
+        }
+
+        // Botón para ver curso
+        .ver-btn {
+          display: block;
+          margin: $spacing-md $spacing-lg $spacing-lg;
+          padding: $spacing-md $spacing-lg;
+          background: linear-gradient(135deg, $naranja-vibrante 0%, darken($naranja-vibrante, 10%) 100%);
+          color: $blanco;
+          text-align: center;
+          text-decoration: none;
+          border-radius: $border-radius;
+          font-size: $font-size-base;
+          font-weight: $font-weight-bold;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          transition: all $transition-base;
+          box-shadow: 0 4px 12px rgba($naranja-vibrante, 0.3);
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba($naranja-vibrante, 0.5);
+            background: linear-gradient(135deg, lighten($naranja-vibrante, 5%) 0%, $naranja-vibrante 100%);
+          }
+
+          &:active {
+            transform: translateY(0);
+          }
+
+          &:focus-visible {
+            outline: 3px solid $naranja-vibrante;
+            outline-offset: 3px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// ANIMACIONES
+// ==========================================
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes shine {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(#FFD700, 0.5);
+  }
+  50% {
+    box-shadow: 0 4px 25px rgba(#FFD700, 0.8);
+  }
+}
+
+// ==========================================
+// ESTADO VACÍO (Sin cursos)
+// ==========================================
+
+.cursos-grid:empty::before {
+  content: '📚 Este creador aún no ha publicado cursos';
+  grid-column: 1 / -1;
+  display: block;
+  text-align: center;
+  padding: $spacing-2xl;
+  color: $texto-muted;
+  font-size: $font-size-lg;
+  background: rgba($fondo-card, 0.5);
+  border-radius: $border-radius-lg;
+  border: 2px dashed rgba($azul-marino, 0.3);
+}
+
+// ==========================================
+// ACCESIBILIDAD
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .lista-cursos-container {
+    .perfil-creador .foto-creador:hover {
+      transform: scale(1.05);
+    }
+
+    .cursos-section .cursos-grid .curso-card {
+      &:hover {
+        transform: translateY(-4px);
+      }
+
+      &:hover .curso-img {
+        transform: scale(1.02);
+      }
+
+      .ver-btn:hover {
+        transform: none;
+      }
+    }
+  }
+}
+
+@media (prefers-contrast: high) {
+  .lista-cursos-container {
+    .perfil-creador {
+      border-width: 3px;
+
+      .foto-creador {
+        border-width: 6px;
+      }
+
+      .rol,
+      .badge {
+        border-width: 3px;
+      }
+    }
+
+    .cursos-section .cursos-grid .curso-card {
+      border-width: 3px;
+
+      .premium-msg {
+        border-width: 3px;
+      }
+    }
+  }
+}
+
+// ==========================================
+// RESPONSIVE DESIGN
+// ==========================================
+
+// Tablets
+@media (max-width: $breakpoint-lg) {
+  .lista-cursos-container {
+    .cursos-section .cursos-grid {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: $spacing-lg;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .lista-cursos-container {
+    padding: $spacing-lg $spacing-md;
+
+    .perfil-creador {
+      padding: $spacing-xl;
+      margin-bottom: $spacing-xl;
+
+      .foto-creador {
+        width: 100px;
+        height: 100px;
+        border-width: 4px;
+      }
+
+      h2 {
+        font-size: $font-size-2xl;
+      }
+
+      .rol {
+        font-size: $font-size-sm;
+        padding: $spacing-xs $spacing-md;
+      }
+
+      .badge {
+        font-size: $font-size-xs;
+        padding: $spacing-xs $spacing-md;
+      }
+    }
+
+    .cursos-section {
+      h3 {
+        font-size: $font-size-xl;
+        margin-bottom: $spacing-lg;
+      }
+
+      .cursos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: $spacing-md;
+      }
+    }
+  }
+}
+
+// Móviles
+@media (max-width: $breakpoint-sm) {
+  .lista-cursos-container {
+    padding: $spacing-md $spacing-sm;
+
+    .perfil-creador {
+      padding: $spacing-lg;
+      margin-bottom: $spacing-lg;
+      border-radius: $border-radius;
+
+      &::before,
+      &::after {
+        display: none; // Ocultar efectos de fondo en móvil
+      }
+
+      .foto-creador {
+        width: 80px;
+        height: 80px;
+        border-width: 3px;
+        margin-bottom: $spacing-md;
+      }
+
+      h2 {
+        font-size: $font-size-xl;
+        margin-bottom: $spacing-xs;
+      }
+
+      .rol {
+        font-size: $font-size-xs;
+        padding: 4px $spacing-sm;
+        margin-bottom: $spacing-sm;
+      }
+
+      .badge {
+        font-size: 10px;
+        padding: 4px $spacing-sm;
+        margin-left: $spacing-xs;
+      }
+    }
+
+    .cursos-section {
+      h3 {
+        font-size: $font-size-lg;
+        margin-bottom: $spacing-md;
+      }
+
+      .cursos-grid {
+        grid-template-columns: 1fr;
+        gap: $spacing-md;
+
+        .curso-card {
+          border-radius: $border-radius;
+
+          .curso-img {
+            height: 180px;
+          }
+
+          h2 {
+            font-size: $font-size-lg;
+            padding: $spacing-md $spacing-md $spacing-xs;
+          }
+
+          p {
+            font-size: $font-size-sm;
+            padding: 0 $spacing-md $spacing-md;
+            -webkit-line-clamp: 2;
+          }
+
+          .premium-msg {
+            font-size: $font-size-xs;
+            padding: $spacing-sm $spacing-md;
+            margin: $spacing-sm $spacing-md $spacing-md;
+          }
+
+          .ver-btn {
+            margin: $spacing-sm $spacing-md $spacing-md;
+            padding: $spacing-sm $spacing-md;
+            font-size: $font-size-sm;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Pantallas muy pequeñas
+@media (max-width: 360px) {
+  .lista-cursos-container {
+    padding: $spacing-sm $spacing-xs;
+
+    .perfil-creador {
+      padding: $spacing-md;
+
+      .foto-creador {
+        width: 70px;
+        height: 70px;
+      }
+
+      h2 {
+        font-size: $font-size-lg;
+      }
+    }
+
+    .cursos-section {
+      h3 {
+        font-size: $font-size-base;
+      }
+
+      .cursos-grid .curso-card {
+        .curso-img {
+          height: 150px;
+        }
+
+        h2 {
+          font-size: $font-size-base;
+          padding: $spacing-sm;
+        }
+
+        p {
+          font-size: $font-size-xs;
+          padding: 0 $spacing-sm $spacing-sm;
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// LANDSCAPE EN MÓVILES
+// ==========================================
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .lista-cursos-container {
+    .perfil-creador {
+      padding: $spacing-lg;
+
+      .foto-creador {
+        width: 60px;
+        height: 60px;
+      }
+
+      h2 {
+        font-size: $font-size-lg;
+      }
+    }
+
+    .cursos-section .cursos-grid {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+  }
+}

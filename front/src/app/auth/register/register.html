@@ -1,0 +1,15 @@
+<div class="register-container">
+  <h2>Crear Cuenta</h2>
+<input type="text" placeholder="Nombre de usuario" [(ngModel)]="usuario.username" name="username" required />
+<input type="email" placeholder="Email" [(ngModel)]="usuario.email" name="email" required />
+<input type="password" placeholder="Contraseña" [(ngModel)]="usuario.password" name="password" required />
+<select [(ngModel)]="usuario.role" name="role">
+  <option value="usuario">Usuario</option>
+  <option value="creador">Creador</option>
+</select>
+<input type="text" placeholder="URL de tu foto (opcional)" [(ngModel)]="usuario.fotoUrl" name="fotoUrl" />
+
+  <button (click)="register()">Registrarse</button>
+  <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+  <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+</div>

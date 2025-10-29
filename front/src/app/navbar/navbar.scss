@@ -1,0 +1,446 @@
+// src/app/navbar/navbar.scss
+@use 'variables' as *;
+
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md $spacing-xl;
+  background: rgba($fondo-card, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba($azul-marino, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  font-family: $font-primary;
+  transition: all $transition-base;
+
+  // Línea decorativa naranja en la parte superior
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(
+      to right,
+      $naranja-vibrante 0%,
+      $azul-marino 50%,
+      $naranja-vibrante 100%
+    );
+  }
+
+  // ==========================================
+  // SECCIÓN IZQUIERDA - Logo y Marca
+  // ==========================================
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    cursor: pointer;
+    transition: transform $transition-fast;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      transition: transform $transition-base;
+      filter: drop-shadow(0 2px 8px rgba($naranja-vibrante, 0.3));
+
+      &:hover {
+        transform: rotate(5deg);
+      }
+    }
+
+    .brand {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $texto-primary;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, $naranja-vibrante 0%, $blanco 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 2px 10px rgba($naranja-vibrante, 0.3);
+    }
+  }
+
+  // ==========================================
+  // SECCIÓN CENTRO - Navegación Principal
+  // ==========================================
+
+  .nav-center {
+    display: flex;
+    gap: $spacing-md;
+    align-items: center;
+
+    .nav-btn {
+      padding: $spacing-sm $spacing-lg;
+      background: transparent;
+      color: $texto-secondary;
+      border: 2px solid transparent;
+      border-radius: $border-radius;
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      cursor: pointer;
+      transition: all $transition-base;
+      font-family: $font-primary;
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+      white-space: nowrap;
+
+      &:hover {
+        background: rgba($naranja-vibrante, 0.1);
+        border-color: $naranja-vibrante;
+        color: $naranja-vibrante;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba($naranja-vibrante, 0.2);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      &:focus-visible {
+        outline: 2px solid $naranja-vibrante;
+        outline-offset: 2px;
+      }
+
+      // Estado activo (cuando está en esa página)
+      &.active {
+        background: $naranja-vibrante;
+        color: $blanco;
+        border-color: $naranja-vibrante;
+      }
+    }
+  }
+
+  // ==========================================
+  // SECCIÓN DERECHA - Perfil y Logout
+  // ==========================================
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+
+    .perfil-foto {
+      width: 44px;
+      height: 44px;
+      border-radius: $border-radius-full;
+      object-fit: cover;
+      border: 3px solid $naranja-vibrante;
+      cursor: pointer;
+      transition: all $transition-base;
+      box-shadow: 0 2px 8px rgba($naranja-vibrante, 0.3);
+
+      &:hover {
+        transform: scale(1.1) rotate(5deg);
+        border-color: lighten($naranja-vibrante, 10%);
+        box-shadow: 0 4px 15px rgba($naranja-vibrante, 0.5);
+      }
+
+      &:active {
+        transform: scale(1.05);
+      }
+    }
+
+    .logout {
+      padding: $spacing-sm $spacing-lg;
+      background: transparent;
+      color: $color-error;
+      border: 2px solid $color-error;
+      border-radius: $border-radius;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      cursor: pointer;
+      transition: all $transition-base;
+      font-family: $font-primary;
+      white-space: nowrap;
+
+      &:hover {
+        background: $color-error;
+        color: $blanco;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba($color-error, 0.3);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      &:focus-visible {
+        outline: 2px solid $color-error;
+        outline-offset: 2px;
+      }
+    }
+  }
+}
+
+// ==========================================
+// ACCESIBILIDAD
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar {
+    .nav-left:hover,
+    .nav-center .nav-btn:hover,
+    .nav-right .perfil-foto:hover,
+    .nav-right .logout:hover {
+      transform: none;
+    }
+
+    .nav-left .logo:hover {
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-contrast: high) {
+  .navbar {
+    border-bottom-width: 3px;
+
+    &::before {
+      height: 4px;
+    }
+
+    .nav-center .nav-btn {
+      border-width: 3px;
+    }
+
+    .nav-right {
+      .perfil-foto {
+        border-width: 4px;
+      }
+
+      .logout {
+        border-width: 3px;
+      }
+    }
+  }
+}
+
+// ==========================================
+// RESPONSIVE DESIGN
+// ==========================================
+
+// Tablets
+@media (max-width: $breakpoint-md) {
+  .navbar {
+    padding: $spacing-sm $spacing-md;
+
+    .nav-left {
+      gap: $spacing-sm;
+
+      .logo {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand {
+        font-size: $font-size-lg;
+      }
+    }
+
+    .nav-center {
+      gap: $spacing-sm;
+
+      .nav-btn {
+        padding: $spacing-xs $spacing-md;
+        font-size: $font-size-sm;
+      }
+    }
+
+    .nav-right {
+      gap: $spacing-sm;
+
+      .perfil-foto {
+        width: 38px;
+        height: 38px;
+      }
+
+      .logout {
+        padding: $spacing-xs $spacing-md;
+        font-size: $font-size-xs;
+      }
+    }
+  }
+}
+
+// Móviles
+@media (max-width: $breakpoint-sm) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: $spacing-sm;
+    gap: $spacing-sm;
+
+    .nav-left {
+      flex: 1;
+      min-width: 150px;
+
+      .logo {
+        width: 36px;
+        height: 36px;
+      }
+
+      .brand {
+        font-size: $font-size-base;
+      }
+    }
+
+    .nav-center {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+      gap: $spacing-xs;
+      padding-top: $spacing-sm;
+      border-top: 1px solid rgba($azul-marino, 0.2);
+
+      .nav-btn {
+        flex: 1;
+        padding: $spacing-xs $spacing-sm;
+        font-size: $font-size-xs;
+        justify-content: center;
+
+        // Ocultar texto en móviles muy pequeños, solo emojis
+        @media (max-width: 360px) {
+          font-size: $font-size-lg;
+          padding: $spacing-xs;
+
+          &::after {
+            content: '';
+          }
+        }
+      }
+    }
+
+    .nav-right {
+      gap: $spacing-xs;
+
+      .perfil-foto {
+        width: 36px;
+        height: 36px;
+        border-width: 2px;
+      }
+
+      .logout {
+        padding: $spacing-xs $spacing-sm;
+        font-size: $font-size-xs;
+      }
+    }
+  }
+}
+
+// Móviles muy pequeños - Versión ultra compacta
+@media (max-width: 360px) {
+  .navbar {
+    .nav-left {
+      .brand {
+        display: none; // Ocultar texto en pantallas muy pequeñas
+      }
+    }
+
+    .nav-right {
+      .logout {
+        // Botón de logout como icono
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: $border-radius-full;
+        font-size: 0;
+
+        &::before {
+          content: '🚪';
+          font-size: $font-size-lg;
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// MENU HAMBURGUESA (Opcional para futuro)
+// ==========================================
+
+.hamburger-menu {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  padding: $spacing-xs;
+  
+  span {
+    width: 24px;
+    height: 3px;
+    background: $naranja-vibrante;
+    border-radius: 2px;
+    transition: all $transition-fast;
+  }
+
+  &:hover span {
+    background: lighten($naranja-vibrante, 10%);
+  }
+
+  // Animación cuando está abierto
+  &.open {
+    span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    span:nth-child(2) {
+      opacity: 0;
+    }
+    span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+  }
+}
+
+// Mostrar hamburguesa en móviles si lo necesitas
+@media (max-width: $breakpoint-sm) {
+  // .hamburger-menu {
+  //   display: flex;
+  // }
+}
+
+// ==========================================
+// EFECTOS ADICIONALES
+// ==========================================
+
+// Efecto de scroll - navbar más compacto
+.navbar.scrolled {
+  padding: $spacing-xs $spacing-xl;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+
+  .nav-left .logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-left .brand {
+    font-size: $font-size-lg;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    padding: $spacing-xs $spacing-sm;
+  }
+}
+
+// Efecto de carga
+.navbar.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}

@@ -1,0 +1,535 @@
+// src/app/feed/feed.scss
+@use 'variables' as *;
+
+.feed-container {
+  min-height: 100vh;
+  background: $fondo-oscuro;
+  padding: $spacing-xl $spacing-md;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: $font-primary;
+
+  // Item individual del feed
+  .feed-item {
+    background: $fondo-card;
+    border-radius: $border-radius-lg;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-xl;
+    box-shadow: $box-shadow;
+    transition: all $transition-base;
+    border: 1px solid rgba($azul-marino, 0.3);
+
+    &:hover {
+      box-shadow: $box-shadow-lg;
+      transform: translateY(-2px);
+    }
+
+    // Sección del autor
+    .feed-author {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+      margin-bottom: $spacing-lg;
+      padding-bottom: $spacing-md;
+      border-bottom: 2px solid rgba($azul-marino, 0.3);
+
+      img {
+        width: 48px;
+        height: 48px;
+        border-radius: $border-radius-full;
+        object-fit: cover;
+        border: 3px solid $naranja-vibrante;
+        transition: transform $transition-fast;
+
+        &:hover {
+          transform: scale(1.1);
+        }
+      }
+
+      strong {
+        color: $texto-primary;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        letter-spacing: -0.3px;
+      }
+    }
+
+    // Contenedor de video iframe
+    iframe {
+      width: 100%;
+      height: 400px;
+      border-radius: $border-radius;
+      margin-bottom: $spacing-md;
+      background: $fondo-oscuro;
+    }
+
+    // Contenedor de imagen
+    img:not(.feed-author img):not(.comment-foto) {
+      width: 100%;
+      height: auto;
+      max-height: 600px;
+      object-fit: cover;
+      border-radius: $border-radius;
+      margin-bottom: $spacing-md;
+      transition: transform $transition-base;
+      cursor: pointer;
+
+      &:hover {
+        transform: scale(1.02);
+      }
+    }
+
+    // Descripción del post
+    > p {
+      color: $texto-primary;
+      font-size: $font-size-base;
+      line-height: 1.6;
+      margin-bottom: $spacing-lg;
+      word-wrap: break-word;
+    }
+
+    // Botón para mostrar/ocultar comentarios
+    > button {
+      width: 100%;
+      padding: $spacing-sm $spacing-lg;
+      background: transparent;
+      color: $naranja-vibrante;
+      border: 2px solid $naranja-vibrante;
+      border-radius: $border-radius;
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      cursor: pointer;
+      transition: all $transition-base;
+      margin-bottom: $spacing-md;
+      font-family: $font-primary;
+
+      &:hover {
+        background: $naranja-vibrante;
+        color: $blanco;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba($naranja-vibrante, 0.3);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      &:focus-visible {
+        outline: 3px solid $naranja-vibrante;
+        outline-offset: 3px;
+      }
+    }
+
+    // Sección de comentarios
+    .comments {
+      background: rgba($fondo-oscuro, 0.5);
+      padding: $spacing-lg;
+      border-radius: $border-radius;
+      margin-top: $spacing-md;
+      border-left: 4px solid $naranja-vibrante;
+
+      // Item individual de comentario
+      .comment-item {
+        display: flex;
+        gap: $spacing-md;
+        margin-bottom: $spacing-md;
+        padding-bottom: $spacing-md;
+        border-bottom: 1px solid rgba($azul-marino, 0.2);
+        animation: slideIn 0.3s ease-out;
+
+        &:last-of-type {
+          border-bottom: none;
+          padding-bottom: 0;
+        }
+
+        .comment-foto {
+          width: 36px;
+          height: 36px;
+          min-width: 36px;
+          border-radius: $border-radius-full;
+          object-fit: cover;
+          border: 2px solid $azul-marino;
+        }
+
+        > div {
+          flex: 1;
+
+          strong {
+            color: $naranja-vibrante;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-bold;
+            margin-right: $spacing-xs;
+          }
+
+          color: $texto-secondary;
+          font-size: $font-size-sm;
+          line-height: 1.5;
+          word-wrap: break-word;
+        }
+      }
+
+      // Input de nuevo comentario
+      input {
+        width: 100%;
+        padding: $spacing-md;
+        margin-top: $spacing-md;
+        background: $fondo-card;
+        border: 2px solid rgba($azul-marino, 0.5);
+        border-radius: $border-radius;
+        color: $texto-primary;
+        font-size: $font-size-sm;
+        transition: all $transition-base;
+        outline: none;
+        font-family: $font-primary;
+
+        &::placeholder {
+          color: $texto-muted;
+          font-size: $font-size-sm;
+        }
+
+        &:focus {
+          border-color: $naranja-vibrante;
+          background: lighten($fondo-card, 3%);
+          box-shadow: 0 0 0 3px rgba($naranja-vibrante, 0.1);
+        }
+
+        &:hover {
+          border-color: rgba($naranja-vibrante, 0.5);
+        }
+      }
+
+      // Botón de comentar
+      button {
+        width: 100%;
+        padding: $spacing-sm $spacing-lg;
+        margin-top: $spacing-md;
+        background: linear-gradient(135deg, $naranja-vibrante 0%, darken($naranja-vibrante, 10%) 100%);
+        color: $blanco;
+        border: none;
+        border-radius: $border-radius;
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        cursor: pointer;
+        transition: all $transition-base;
+        font-family: $font-primary;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 15px rgba($naranja-vibrante, 0.4);
+          background: linear-gradient(135deg, lighten($naranja-vibrante, 5%) 0%, $naranja-vibrante 100%);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+          transform: none;
+        }
+
+        &:focus-visible {
+          outline: 3px solid $naranja-vibrante;
+          outline-offset: 3px;
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// ESTADO VACÍO (Sin posts)
+// ==========================================
+
+.feed-container:empty::before {
+  content: 'No hay publicaciones en el feed';
+  display: block;
+  text-align: center;
+  color: $texto-muted;
+  font-size: $font-size-lg;
+  padding: $spacing-2xl;
+}
+
+// ==========================================
+// ANIMACIONES
+// ==========================================
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.feed-item {
+  animation: fadeIn 0.5s ease-out;
+}
+
+// ==========================================
+// ACCESIBILIDAD
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .feed-item {
+    &:hover {
+      transform: none;
+    }
+
+    img:hover {
+      transform: none;
+    }
+  }
+
+  .feed-author img:hover {
+    transform: none;
+  }
+
+  .comments button:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .feed-container {
+    .feed-item {
+      border-width: 3px;
+
+      .feed-author img {
+        border-width: 4px;
+      }
+
+      .comments {
+        border-left-width: 6px;
+
+        input:focus {
+          border-width: 3px;
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// RESPONSIVE DESIGN
+// ==========================================
+
+// Tablets
+@media (max-width: $breakpoint-md) {
+  .feed-container {
+    padding: $spacing-lg $spacing-md;
+    max-width: 100%;
+
+    .feed-item {
+      padding: $spacing-md;
+      margin-bottom: $spacing-lg;
+
+      iframe {
+        height: 300px;
+      }
+
+      .feed-author {
+        img {
+          width: 40px;
+          height: 40px;
+        }
+
+        strong {
+          font-size: $font-size-base;
+        }
+      }
+
+      .comments {
+        padding: $spacing-md;
+
+        .comment-item {
+          .comment-foto {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Móviles
+@media (max-width: $breakpoint-sm) {
+  .feed-container {
+    padding: $spacing-md $spacing-sm;
+
+    .feed-item {
+      padding: $spacing-md;
+      margin-bottom: $spacing-md;
+      border-radius: $border-radius;
+
+      iframe {
+        height: 250px;
+        border-radius: $border-radius-sm;
+      }
+
+      img:not(.feed-author img):not(.comment-foto) {
+        border-radius: $border-radius-sm;
+      }
+
+      .feed-author {
+        gap: $spacing-sm;
+        margin-bottom: $spacing-md;
+        padding-bottom: $spacing-sm;
+
+        img {
+          width: 36px;
+          height: 36px;
+          border-width: 2px;
+        }
+
+        strong {
+          font-size: $font-size-sm;
+        }
+      }
+
+      > p {
+        font-size: $font-size-sm;
+        margin-bottom: $spacing-md;
+      }
+
+      > button {
+        padding: $spacing-xs $spacing-md;
+        font-size: $font-size-sm;
+      }
+
+      .comments {
+        padding: $spacing-sm;
+
+        .comment-item {
+          gap: $spacing-sm;
+          margin-bottom: $spacing-sm;
+          padding-bottom: $spacing-sm;
+
+          .comment-foto {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+          }
+
+          > div {
+            strong {
+              font-size: $font-size-xs;
+            }
+
+            font-size: $font-size-xs;
+          }
+        }
+
+        input {
+          padding: $spacing-sm;
+          font-size: $font-size-xs;
+        }
+
+        button {
+          padding: $spacing-xs $spacing-md;
+          font-size: $font-size-sm;
+        }
+      }
+    }
+  }
+}
+
+// Pantallas muy pequeñas
+@media (max-width: 360px) {
+  .feed-container {
+    padding: $spacing-sm $spacing-xs;
+
+    .feed-item {
+      padding: $spacing-sm;
+
+      iframe {
+        height: 200px;
+      }
+
+      .feed-author {
+        img {
+          width: 32px;
+          height: 32px;
+        }
+
+        strong {
+          font-size: $font-size-xs;
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// LANDSCAPE EN MÓVILES
+// ==========================================
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .feed-container {
+    .feed-item {
+      iframe {
+        height: 300px;
+      }
+    }
+  }
+}
+
+// ==========================================
+// LOADING STATE (para futuro)
+// ==========================================
+
+.feed-item.loading {
+  opacity: 0.5;
+  pointer-events: none;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border: 4px solid rgba($naranja-vibrante, 0.2);
+    border-top-color: $naranja-vibrante;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==========================================
+// SCROLL SUAVE
+// ==========================================
+
+.feed-container {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,38 @@
+<!-- src/app/buscar/buscar.html -->
+<div class="buscar-container">
+  <div class="buscar-box">
+    <input
+      type="search"
+      placeholder="Buscar personas (nombre o email)..."
+      [(ngModel)]="query"
+      (input)="onInput($event.target.value)"
+      aria-label="Buscar personas"
+    />
+    <button class="clear" *ngIf="query" (click)="clear()">✖</button>
+  </div>
+
+  <div class="status" *ngIf="loading">Buscando...</div>
+  <div class="no-results" *ngIf="!loading && results.length === 0 && query">No se encontraron resultados</div>
+
+  <div class="results">
+    <div *ngFor="let u of results" class="result-item" (click)="verPerfil(u)">
+      <img [src]="u.fotoUrl || 'assets/default-user.png'" alt="Foto" class="avatar" />
+      <div class="info">
+        <div class="name">{{ u.username }}</div>
+        <div class="meta">
+          <span class="role" [class.creador]="u.role === 'creador'">{{ u.role || 'usuario' }}</span>
+          <span *ngIf="u.premium" class="badge">Premium</span>
+        </div>
+      </div>
+      <div class="cta">
+        <button
+          *ngIf="u.role === 'creador'"
+          (click)="verCursos(u.id); $event.stopPropagation()"
+        >
+          Ver cursos
+        </button>
+        <button *ngIf="u.role !== 'creador'">Ver perfil</button>
+      </div>
+    </div>
+  </div>
+</div>

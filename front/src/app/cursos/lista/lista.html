@@ -1,0 +1,34 @@
+<div class="lista-cursos-container" *ngIf="creador; else cargando">
+  <div class="perfil-creador">
+    <img [src]="creador.fotoUrl" alt="{{ creador.username }}" class="foto-creador" />
+    <h2>{{ creador.username }}</h2>
+    <p class="rol">{{ creador.role }}</p>
+    <span *ngIf="creador.premium" class="badge">Premium</span>
+  </div>
+
+  <div class="cursos-section">
+    <h3>Cursos de {{ creador.username }}</h3>
+
+    <div class="cursos-grid">
+      <div class="curso-card" *ngFor="let curso of cursos">
+        <img [src]="curso.miniaturaUrl" alt="Miniatura" class="curso-img" />
+
+        <h2>{{ curso.titulo }}</h2>
+        <p>{{ curso.descripcion }}</p>
+
+        <div *ngIf="!puedeVerCurso(curso)" class="premium-msg">
+          🔒 Contenido para usuarios premium
+        </div>
+
+        <div *ngIf="puedeVerCurso(curso)">
+          <!-- Aquí va el contenido normal, como el botón para ver el curso -->
+          <a [routerLink]="['/curso', curso.id]" class="ver-btn">Ver curso</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #cargando>
+  <p>Cargando información del creador...</p>
+</ng-template>

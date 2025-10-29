@@ -1,0 +1,162 @@
+// src/styles.scss
+@use 'styles/variables' as *;
+
+// ==========================================
+// RESET Y CONFIGURACIÓN BASE
+// ==========================================
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: $font-primary;
+  background: $fondo-oscuro;
+  color: $texto-primary;
+  
+  // IMPORTANTE: Fondo para todo el body
+  background: linear-gradient(135deg, $fondo-oscuro 0%, $azul-marino 100%);
+  background-attachment: fixed;
+}
+
+// ==========================================
+// PATRÓN DE FONDO DECORATIVO
+// ==========================================
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.05;
+  background-image: 
+    // Patrón de puntos
+    radial-gradient(circle at 20% 50%, $naranja-vibrante 2px, transparent 2px),
+    radial-gradient(circle at 80% 50%, $azul-marino 2px, transparent 2px),
+    // Patrón de líneas
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 50px,
+      rgba($naranja-vibrante, 0.1) 50px,
+      rgba($naranja-vibrante, 0.1) 51px
+    );
+  background-size: 100px 100px, 100px 100px, 200px 200px;
+  background-position: 0 0, 50px 50px, 0 0;
+  animation: backgroundMove 30s linear infinite;
+}
+
+@keyframes backgroundMove {
+  0% {
+    background-position: 0 0, 50px 50px, 0 0;
+  }
+  100% {
+    background-position: 100px 100px, 150px 150px, 200px 200px;
+  }
+}
+
+// ==========================================
+// BARRAS LATERALES DECORATIVAS
+// ==========================================
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background: 
+    // Barra izquierda
+    linear-gradient(
+      to right,
+      rgba($azul-marino, 0.3) 0%,
+      transparent 15%
+    ),
+    // Barra derecha
+    linear-gradient(
+      to left,
+      rgba($azul-marino, 0.3) 0%,
+      transparent 15%
+    );
+}
+
+// Contenedor principal de la app
+#root,
+app-root {
+  min-height: 100vh;
+  position: relative;
+}
+
+// src/styles.scss - Agregar después del código anterior
+
+// ==========================================
+// DECORACIÓN LATERAL - TEMA DEPORTIVO
+// ==========================================
+
+body {
+  &::before {
+    background-image: 
+      // Iconos deportivos sutiles
+      url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 10 L30 30 L50 30' stroke='%23FF6600' stroke-width='2' fill='none' opacity='0.1'/%3E%3C/svg%3E"),
+      // Patrón de grid
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 49px,
+        rgba($azul-marino, 0.1) 49px,
+        rgba($azul-marino, 0.1) 50px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 49px,
+        rgba($azul-marino, 0.1) 49px,
+        rgba($azul-marino, 0.1) 50px
+      );
+    background-size: 60px 60px, 50px 50px, 50px 50px;
+    opacity: 0.03;
+  }
+
+  // Barras laterales con gradiente
+  &::after {
+    background: 
+      // Izquierda - Efecto profundidad
+      radial-gradient(
+        ellipse at 0% 50%,
+        rgba($naranja-vibrante, 0.15) 0%,
+        transparent 40%
+      ),
+      // Derecha - Efecto profundidad
+      radial-gradient(
+        ellipse at 100% 50%,
+        rgba($azul-marino, 0.15) 0%,
+        transparent 40%
+      ),
+      // Degradado lateral izquierdo
+      linear-gradient(
+        to right,
+        rgba($fondo-oscuro, 0.8) 0%,
+        transparent 10%
+      ),
+      // Degradado lateral derecho
+      linear-gradient(
+        to left,
+        rgba($fondo-oscuro, 0.8) 0%,
+        transparent 10%
+      );
+  }
+}

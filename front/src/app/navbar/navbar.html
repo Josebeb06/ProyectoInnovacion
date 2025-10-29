@@ -1,0 +1,26 @@
+<nav class="navbar">
+  <div class="nav-left" (click)="irFeed()">
+    <img src="assets/logo.png" alt="Logo" class="logo" />
+    <span class="brand">Athletikos</span>
+  </div>
+
+  <div class="nav-center">
+    <button class="nav-btn" (click)="irFeed()">Feed</button>
+    <button class="nav-btn" (click)="irBuscar()">Buscar</button>
+  </div>
+
+  <div class="nav-right">
+    <img
+      *ngIf="usuario?.fotoUrl; else defaultFoto"
+      [src]="usuario.fotoUrl"
+      alt="Perfil"
+      class="perfil-foto"
+      (click)="irPerfil()"
+    />
+    <ng-template #defaultFoto>
+      <img src="assets/default-user.png" alt="Perfil" class="perfil-foto" (click)="irPerfil()" />
+    </ng-template>
+
+    <button class="logout" (click)="logout()">Cerrar sesión</button>
+  </div>
+</nav>

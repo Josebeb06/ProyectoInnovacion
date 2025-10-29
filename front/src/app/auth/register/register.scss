@@ -1,0 +1,439 @@
+// src/app/auth/register/register.scss
+@use 'variables' as *;
+
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, $fondo-oscuro 0%, $azul-marino 100%);
+  padding: $spacing-xl $spacing-md;
+  font-family: $font-primary;
+
+  // Título principal
+  h2 {
+    color: $texto-primary;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-xl;
+    text-align: center;
+    letter-spacing: -0.5px;
+    
+    // Línea decorativa naranja debajo del título
+    &::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: $naranja-vibrante;
+      margin: $spacing-sm auto 0;
+      border-radius: $border-radius-sm;
+    }
+  }
+
+  // Inputs de texto, email y password
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    max-width: 400px;
+    padding: $spacing-md $spacing-lg;
+    margin-bottom: $spacing-md;
+    background: $fondo-card;
+    border: 2px solid rgba($azul-marino, 0.5);
+    border-radius: $border-radius;
+    color: $texto-primary;
+    font-size: $font-size-base;
+    transition: all $transition-base;
+    outline: none;
+    font-family: $font-primary;
+
+    // Placeholder
+    &::placeholder {
+      color: $texto-secondary;
+      font-size: $font-size-sm;
+    }
+
+    // Estado focus
+    &:focus {
+      border-color: $naranja-vibrante;
+      background: lighten($fondo-card, 3%);
+      box-shadow: 0 0 0 4px rgba($naranja-vibrante, 0.1);
+    }
+
+    // Estado hover
+    &:hover {
+      border-color: rgba($naranja-vibrante, 0.5);
+    }
+
+    // Input inválido
+    &:invalid:not(:placeholder-shown) {
+      border-color: rgba($color-error, 0.5);
+    }
+
+    // Autocompletado del navegador
+    &:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px $fondo-card inset;
+      -webkit-text-fill-color: $texto-primary;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+  }
+
+  // Select de rol (Usuario/Creador)
+  select {
+    width: 100%;
+    max-width: 400px;
+    padding: $spacing-md $spacing-lg;
+    margin-bottom: $spacing-md;
+    background: $fondo-card;
+    border: 2px solid rgba($azul-marino, 0.5);
+    border-radius: $border-radius;
+    color: $texto-primary;
+    font-size: $font-size-base;
+    transition: all $transition-base;
+    outline: none;
+    font-family: $font-primary;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23FF6600' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right $spacing-md center;
+    background-size: 20px;
+    padding-right: calc($spacing-xl + $spacing-lg);
+
+    // Estado focus
+    &:focus {
+      border-color: $naranja-vibrante;
+      background-color: lighten($fondo-card, 3%);
+      box-shadow: 0 0 0 4px rgba($naranja-vibrante, 0.1);
+    }
+
+    // Estado hover
+    &:hover {
+      border-color: rgba($naranja-vibrante, 0.5);
+    }
+
+    // Opciones del select
+    option {
+      background: $fondo-card;
+      color: $texto-primary;
+      padding: $spacing-md;
+      
+      &:hover {
+        background: $fondo-hover;
+      }
+    }
+  }
+
+  // Botón de registro
+  button {
+    width: 100%;
+    max-width: 400px;
+    padding: $spacing-md $spacing-xl;
+    background: linear-gradient(135deg, $naranja-vibrante 0%, darken($naranja-vibrante, 10%) 100%);
+    color: $blanco;
+    border: none;
+    border-radius: $border-radius;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+    transition: all $transition-base;
+    margin-top: $spacing-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: $box-shadow-naranja;
+    font-family: $font-primary;
+
+    // Hover
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba($naranja-vibrante, 0.4);
+      background: linear-gradient(135deg, lighten($naranja-vibrante, 5%) 0%, $naranja-vibrante 100%);
+    }
+
+    // Click
+    &:active {
+      transform: translateY(0);
+      box-shadow: $box-shadow-naranja;
+    }
+
+    // Deshabilitado
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      
+      &:hover {
+        transform: none;
+        box-shadow: $box-shadow-naranja;
+      }
+    }
+
+    // Focus para accesibilidad
+    &:focus-visible {
+      outline: 3px solid $naranja-vibrante;
+      outline-offset: 3px;
+    }
+  }
+
+  // Mensaje de error
+  .error {
+    max-width: 400px;
+    width: 100%;
+    color: $color-error;
+    background: rgba($color-error, 0.1);
+    padding: $spacing-md;
+    border-radius: $border-radius-sm;
+    margin-top: $spacing-md;
+    font-size: $font-size-sm;
+    text-align: center;
+    border-left: 4px solid $color-error;
+    animation: slideIn 0.3s ease-out;
+    font-weight: $font-weight-medium;
+  }
+
+  // Texto de login
+  p {
+    margin-top: $spacing-lg;
+    color: $texto-secondary;
+    font-size: $font-size-sm;
+    text-align: center;
+
+    a {
+      color: $naranja-vibrante;
+      text-decoration: none;
+      font-weight: $font-weight-semibold;
+      transition: all $transition-fast;
+      margin-left: 0.25rem;
+
+      &:hover {
+        color: lighten($naranja-vibrante, 10%);
+        text-decoration: underline;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $naranja-vibrante;
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+    }
+  }
+}
+
+// ==========================================
+// ANIMACIONES
+// ==========================================
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ==========================================
+// ACCESIBILIDAD
+// ==========================================
+
+// Reduce animaciones para usuarios sensibles
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .register-container {
+    button:hover {
+      transform: none;
+    }
+  }
+}
+
+// Alto contraste
+@media (prefers-contrast: high) {
+  .register-container {
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      border-width: 3px;
+      
+      &:focus {
+        border-width: 3px;
+        box-shadow: 0 0 0 3px $naranja-vibrante;
+      }
+    }
+
+    button {
+      border: 3px solid $blanco;
+      
+      &:hover {
+        border-width: 3px;
+      }
+    }
+
+    a {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ==========================================
+// RESPONSIVE DESIGN
+// ==========================================
+
+// Tablets (pantallas medianas)
+@media (max-width: $breakpoint-md) {
+  .register-container {
+    padding: $spacing-lg $spacing-md;
+
+    h2 {
+      font-size: $font-size-2xl;
+      margin-bottom: $spacing-lg;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    button {
+      max-width: 100%;
+      font-size: $font-size-base;
+    }
+
+    button {
+      padding: $spacing-md $spacing-lg;
+    }
+
+    select {
+      background-size: 18px;
+    }
+  }
+}
+
+// Móviles (pantallas pequeñas)
+@media (max-width: $breakpoint-sm) {
+  .register-container {
+    padding: $spacing-md;
+
+    h2 {
+      font-size: $font-size-xl;
+      margin-bottom: $spacing-md;
+      
+      &::after {
+        width: 40px;
+        height: 3px;
+        margin-top: $spacing-xs;
+      }
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      padding: $spacing-sm $spacing-md;
+      margin-bottom: $spacing-sm;
+      font-size: $font-size-sm;
+    }
+
+    select {
+      padding-right: calc($spacing-xl + $spacing-sm);
+      background-size: 16px;
+    }
+
+    button {
+      padding: $spacing-sm $spacing-lg;
+      font-size: $font-size-base;
+      letter-spacing: 0.3px;
+    }
+
+    .error {
+      font-size: $font-size-xs;
+      padding: $spacing-sm $spacing-md;
+    }
+
+    p {
+      font-size: $font-size-xs;
+      margin-top: $spacing-md;
+    }
+  }
+}
+
+// Pantallas muy pequeñas
+@media (max-width: 360px) {
+  .register-container {
+    h2 {
+      font-size: $font-size-lg;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      font-size: $font-size-xs;
+      padding: $spacing-xs $spacing-sm;
+    }
+
+    select {
+      padding-right: calc($spacing-lg + $spacing-sm);
+      background-size: 14px;
+    }
+
+    button {
+      font-size: $font-size-sm;
+      padding: $spacing-xs $spacing-md;
+    }
+  }
+}
+
+// ==========================================
+// ORIENTACIÓN
+// ==========================================
+
+// Landscape en móviles
+@media (max-height: 600px) and (orientation: landscape) {
+  .register-container {
+    padding: $spacing-sm;
+    
+    h2 {
+      font-size: $font-size-xl;
+      margin-bottom: $spacing-sm;
+      
+      &::after {
+        display: none;
+      }
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      margin-bottom: $spacing-xs;
+      padding: $spacing-xs $spacing-md;
+    }
+
+    button {
+      padding: $spacing-xs $spacing-md;
+      margin-top: 0;
+    }
+
+    p {
+      margin-top: $spacing-sm;
+    }
+  }
+}
+
+// ==========================================
+// MODO OSCURO FORZADO
+// ==========================================
+
+@media (prefers-color-scheme: dark) {
+  .register-container {
+    background: linear-gradient(135deg, darken($fondo-oscuro, 5%) 0%, darken($azul-marino, 5%) 100%);
+  }
+}

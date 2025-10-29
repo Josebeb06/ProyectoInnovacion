@@ -3,6 +3,20 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "type": "java",
+      "name": "AthletikosApplication",
+      "request": "launch",
+      "mainClass": "com.athletikos.AthletikosApplication",
+      "projectName": "Athletikos"
+    },
+    {
+      "type": "java",
+      "name": "AthletikosApplication",
+      "request": "launch",
+      "mainClass": "com.athletikos.Athletikos.AthletikosApplication",
+      "projectName": "Athletikos"
+    },
+    {
       "name": "ng serve",
       "type": "chrome",
       "request": "launch",
